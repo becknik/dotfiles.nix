@@ -26,5 +26,8 @@
     };
   };
 
-  mount-options-ext4-default = [ "lazytime" "commit=60" ];
+  mount-options-ext4-default = [
+    "lazytime"
+    "commit=60"
+  ];
 }

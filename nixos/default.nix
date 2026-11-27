@@ -1,11 +1,12 @@
-{ inputs
-, stateVersion
-, userName
-, config
-, lib
-, pkgs
-, isLaptop
-, ...
+{
+  inputs,
+  stateVersion,
+  userName,
+  config,
+  lib,
+  pkgs,
+  isLaptop,
+  ...
 }:
 
 {
@@ -152,8 +153,8 @@
     "SystemMaxUse=200M\n"
     + "MaxRetentionSec=7d\n"
     +
-    # Initialized with 4G
-    "RuntimeMaxFileSize=128M";
+      # Initialized with 4G
+      "RuntimeMaxFileSize=128M";
 
   ## Networking
   networking = {

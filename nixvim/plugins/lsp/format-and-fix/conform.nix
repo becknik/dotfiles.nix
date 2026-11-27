@@ -298,6 +298,10 @@
           # relpace with yq?
           yamlfmt.types = "yaml";
           yamlfmt.command = lib.getExe pkgs.yamlfmt;
+          yamlfmt.prepend_args = [
+            "-formatter"
+            "trim_trailing_whitespace=true,retain_line_breaks_single=true,scan_folded_as_literal=true,pad_line_comments=2"
+          ];
           taplo.types = "toml";
 
           ## json

@@ -26,8 +26,12 @@
         };
 
         signs = {
-          add = { text = "┃"; };
-          change = { text = "󰇝"; }; # 󰇝󱋱
+          add = {
+            text = "┃";
+          };
+          change = {
+            text = "󰇝";
+          }; # 󰇝󱋱
           delete.show_count = true;
           changedelete.show_count = true;
         };

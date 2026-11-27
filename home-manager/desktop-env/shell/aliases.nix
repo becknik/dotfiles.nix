@@ -1,9 +1,10 @@
-{ mkFlakeDir
-, userName
-, config
-, lib
-, pkgs
-, ...
+{
+  mkFlakeDir,
+  userName,
+  config,
+  lib,
+  pkgs,
+  ...
 }:
 
 {

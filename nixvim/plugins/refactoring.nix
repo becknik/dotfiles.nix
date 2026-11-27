@@ -29,7 +29,13 @@
       action = "<cmd>Refactor extract_block_to_file<cr>";
     }
 
-    { key = "<leader>ei"; action = "<cmd>Refactor inline_var<cr>"; }
-    { key = "<leader>eI"; action = "<cmd>Refactor inline_func<cr>"; }
+    {
+      key = "<leader>ei";
+      action = "<cmd>Refactor inline_var<cr>";
+    }
+    {
+      key = "<leader>eI";
+      action = "<cmd>Refactor inline_func<cr>";
+    }
   ];
 }

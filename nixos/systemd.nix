@@ -57,8 +57,8 @@
           };
         onFailure = [ "nixos-upgrade-notify-send-failure.service" ];
         onSuccess = [ "nixos-upgrade-notify-send-success.service" ];
-        preStart = ''chown -R ${userName}:users ${(mkFlakeDir userName config)}'';
-        postStop = ''chown -R ${userName}:users ${(mkFlakeDir userName config)}'';
+        preStart = "chown -R ${userName}:users ${(mkFlakeDir userName config)}";
+        postStop = "chown -R ${userName}:users ${(mkFlakeDir userName config)}";
       };
 
       nixos-upgrade-notify-send-success = (
@@ -89,8 +89,8 @@
         wantedBy = [ "multi-user.target" ];
         wants = [ "network-online.target" ];
         after = [ "network-online.target" ];
-        preStart = ''chown -R ${userName}:users ${(mkFlakeDir userName config)}'';
-        postStop = ''chown -R ${userName}:users ${(mkFlakeDir userName config)}'';
+        preStart = "chown -R ${userName}:users ${(mkFlakeDir userName config)}";
+        postStop = "chown -R ${userName}:users ${(mkFlakeDir userName config)}";
 
         serviceConfig = {
           Type = "oneshot";

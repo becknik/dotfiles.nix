@@ -1,8 +1,9 @@
-{ config
-, lib
-, pkgs
-, withDefaultKeymapOptions
-, ...
+{
+  config,
+  lib,
+  pkgs,
+  withDefaultKeymapOptions,
+  ...
 }:
 
 {

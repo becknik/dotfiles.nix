@@ -32,7 +32,7 @@
     ];
     settings.trigger_events.defer_save = [
     ];
-    settings.condition = ''function(bufnr) return should_write(bufnr) end'';
+    settings.condition = "function(bufnr) return should_write(bufnr) end";
   };
 
 }

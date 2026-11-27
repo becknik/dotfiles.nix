@@ -41,6 +41,7 @@
       "ungoogled-chromium"
       "font-fira-code-nerd-font"
       "font-fira-code"
+      "logseq"
     ];
   };
 

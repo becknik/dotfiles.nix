@@ -64,12 +64,6 @@
     hunspell
     hunspellDicts.de_DE
 
-    ## Daily Software
-    obsidian
-    logseq
-    # browser manged with brew
-
-    ## Privacy
-    # keepassxc
+    android-tools
   ];
 }

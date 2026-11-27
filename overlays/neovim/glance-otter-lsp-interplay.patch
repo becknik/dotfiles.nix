@@ -1,10 +1,7 @@
 diff --git a/lua/glance/lsp.lua b/lua/glance/lsp.lua
-index b2f81d5..751fd59 100644
 --- a/lua/glance/lsp.lua
 +++ b/lua/glance/lsp.lua
-@@ -2,51 +2,63 @@ local utils = require('glance.utils')
- 
- local M = {}
+@@ -6,42 +6,54 @@
  
  local function create_handler(method)
    return function(bufnr, params, cb)
@@ -62,22 +59,12 @@ index b2f81d5..751fd59 100644
 -          client_request_ids[ctx.client_id] = nil
 -        else
 -          cancel_all_requests()
--          result = (
--            vim.fn.has('nvim-0.10.0') == 1 and vim.islist(result)
--            or vim.tbl_islist(result)
--          )
--              and result
--            or { result }
+-          result = islist(result) and result or { result }
 +          if result == nil or vim.tbl_isempty(result) then
 +            client_request_ids[ctx.client_id] = nil
 +          else
 +            cancel_all_requests()
-+            result = (
-+              vim.fn.has('nvim-0.10.0') == 1 and vim.islist(result)
-+              or vim.tbl_islist(result)
-+            )
-+                and result
-+              or { result }
++            result = islist(result) and result or { result }
  
 -          return cb(result, ctx)
 -        end
@@ -94,6 +81,3 @@ index b2f81d5..751fd59 100644
        end
      )
    end
- end
- 
-
