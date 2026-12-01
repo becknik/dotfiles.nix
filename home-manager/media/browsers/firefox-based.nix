@@ -100,6 +100,7 @@
         "browser.gnome-search-provider.enabled" = true;
         "browser.tabs.loadBookmarksInTabs" = true;
         "browser.compactmode.show" = true;
+        "media.autoplay.blocking_policy" = 2; # stricter autoplay policy
 
         ## Own Preferences
         "browser.policies.runOncePerModification.setDefaultSearchEngine" = "Startpage"; # Doesn't work
@@ -107,12 +108,14 @@
         "general.autoScroll" = true;
         "browser.translations.automaticallyPopup" = false;
         "browser.download.useDownloadDir" = true; # Don't ask where to save files
+        "browser.tabs.closeWindowWithLastTab" = false; # close browser when closing last tab
 
         ## Mozilla Accounts
         "identity.fxaccounts.enabled" = true;
 
         ## Privacy
         "webgl.disabled" = true;
+        "librewolf.webgl.prompt" = true;
         "privacy.resistFingerprinting.letterboxing" = true;
         # This override allows you to control when a cross-origin refer will be sent, allowing it exclusively when the host matches.
         "network.http.referer.XOriginPolicy" = 2;

@@ -259,15 +259,15 @@ with lib.gvariant;
 
     "org/gnome/shell" = {
       favorite-apps = [
-        "kitty.desktop"
-        "org.kde.dolphin.desktop"
-        "zen-beta.desktop"
-        "chromium-browser.desktop"
-        "org.keepassxc.KeePassXC.desktop"
-        "obsidian.desktop"
-        "org.gnome.Pomodoro.desktop"
-        "librewolf.desktop"
-        "code.desktop"
+        "kitty.desktop" # 1
+        "org.kde.dolphin.desktop" # 2
+        "librewolf.desktop" # 3
+        "zen-beta.desktop" # 4
+        "chromium-browser.desktop" # 5
+        "org.keepassxc.KeePassXC.desktop" # 6
+        "md.obsidian.Obsidian.desktop" # 7
+        "org.gnome.Pomodoro.desktop" # 8
+        "code.desktop" # 9
       ];
     };
 
