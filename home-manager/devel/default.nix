@@ -1,4 +1,5 @@
 {
+  inputs,
   pkgs,
   ...
 }:
@@ -27,15 +28,23 @@
       mkWhenNotDarwin = pkg: (if pkgs.stdenv.isDarwin then pkgs.hello else pkg);
 
       jetbrainsTools =
-        lib.lists.optionals (!pkgs.stdenv.isDarwin) (
-          with unstable.jetbrains;
-          [
-            idea
-          ]
-        )
         # not using unstable.jetbrains-toolbox because it depends on too much & I'm not using it that often
-        ++ lib.lists.optionals (!pkgs.stdenv.isDarwin) [ jetbrains-toolbox ] # used for experiments
+        lib.lists.optionals (!pkgs.stdenv.isDarwin) [ jetbrains-toolbox ] # used for experiments
         ++ lib.lists.optionals (!pkgs.stdenv.isDarwin) [ android-tools ];
+
+      llmPkgs = inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system};
+
+      t3code' = llmPkgs.t3code.override {
+        providerPackages = [
+          llmPkgs.claude-code
+          llmPkgs.codex
+        ];
+      };
+
+      t3code-desktop' = llmPkgs.t3code-desktop.override {
+        t3code = t3code';
+      };
+
     in
     jetbrainsTools
     ++ [
@@ -46,6 +55,11 @@
       wiggle
       watchman # necessary for some npm scripts
       (if !pkgs.stdenv.isDarwin then distrobox else hello)
+
+      ## agentic
+      t3code'
+      t3code-desktop'
+      llmPkgs.codex
 
       ## Testing
       httpie

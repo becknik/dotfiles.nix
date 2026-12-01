@@ -1,0 +1,44 @@
+From 816d12e48188c4433e63130355edc6d491c323e4 Mon Sep 17 00:00:00 2001
+From: "github-actions[bot]"
+ <41898282+github-actions[bot]@users.noreply.github.com>
+Date: Fri, 27 Nov 2026 13:57:38 +0000
+Subject: [PATCH] t3code: 0.1.12 -> 0.1.13
+
+https://github.com/pingdotgg/t3code/releases/tag/v0.1.13
+
+Signed-off-by: github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>
+---
+ packages/t3code/unwrapped.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/packages/t3code/unwrapped.nix b/packages/t3code/unwrapped.nix
+index 714fac4f97..9611a7756c 100644
+--- a/packages/t3code/unwrapped.nix
++++ b/packages/t3code/unwrapped.nix
+@@ -30,14 +30,14 @@
+ 
+ let
+   pname = "t3code";
+-  version = "0.1.12";
++  version = "0.1.13";
+   pnpm = pnpm_11;
+ 
+   src = fetchFromGitHub {
+     owner = "pingdotgg";
+     repo = "t3code";
+     tag = "v${version}";
+-    hash = "sha256-BeeKQGuTSeOejhzIFzpFLhVjuVRIc7eToWzGrHGNJqc=";
++    hash = "sha256-Frk9YQmkR5MrIo0+eMmYqFkit/Y2tf3JkOXy1c6srbs=";
+   };
+ 
+   # The web build's third-party-licenses vite plugin downloads SPDX license
+@@ -58,7 +58,7 @@ let
+     sourceRoot = "${src.name}/native/resource-monitor";
+     # inspects the test process's own RSS via procfs, 0 on some builders
+     checkFlags = [ "--skip=tests::loads_details_when_an_existing_process_becomes_selected" ];
+-    cargoHash = "sha256-deTy3FFcOwhxZnEbWDXFGVFFoKUex434ADJQtchVzbs=";
++    cargoHash = "sha256-QartZALjE2BxgfKcV3CJjtG6oSNE/Vcbz2ESx1UrRbk=";
+   };
+ 
+   hyprlandSnapShot = rustPlatform.buildRustPackage {
+
