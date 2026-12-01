@@ -150,6 +150,10 @@
           ];
 
           nixpkgs.patches = [
+            ./patches/nixpkgs/obsidian-electron-v43-pin.patch
+          ];
+          nixpkgs-unstable.patches = [
+            ./patches/nixpkgs/obsidian-electron-v43-pin.patch
           ];
         };
       };
