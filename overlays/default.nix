@@ -49,6 +49,19 @@ rec {
       inputs = inputs;
     };
 
+  # Use lix across the whole nix tool chain
+  # Source https://lix.systems/add-to-config/#:~:text=Advanced%20change
+  lix = (
+    final: prev: {
+      inherit (prev.lixPackageSets.stable)
+        nixpkgs-review
+        nix-eval-jobs
+        nix-fast-build
+        colmena
+        ;
+    }
+  );
+
   modifications = (import ./modifications.nix { inherit inputs; });
 
   neovim = import ./neovim;

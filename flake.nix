@@ -9,16 +9,6 @@
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-    lix = {
-      # Keep this as a normal flake input so downstream overlays can read
-      # `.rev`, which the Lix module expects during evaluation.
-      url = "git+https://git.lix.systems/lix-project/lix.git?ref=main";
-    };
-    lix-module = {
-      url = "git+https://git.lix.systems/lix-project/nixos-module.git?ref=main";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.lix.follows = "lix";
-    };
     disko = {
       url = "github:nix-community/disko";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -228,6 +218,7 @@
           nixpkgs-unstable'
           modifications
           additions # contents of ./pkgs
+          lix
         ]
         ++ (with inputs; [
           nix-webapps.overlays.lib
@@ -337,7 +328,6 @@
             ]
             ++ [
               inputs.disko.nixosModules.disko
-              inputs.lix-module.nixosModules.default
 
               ./nixos
               ./nixos/dnix
@@ -393,7 +383,6 @@
                 }
               )
               inputs.disko.nixosModules.disko
-              inputs.lix-module.nixosModules.default
               ./nixos
               ./nixos/lnix
               home-manager.nixosModules.home-manager
@@ -430,6 +419,7 @@
                         overlays = with self.overlays; [
                           default
                           neovim
+                          lix
                         ];
                       };
                     })

@@ -361,6 +361,8 @@
       flakeInputs = lib.filterAttrs (_: lib.isType "flake") inputs;
     in
     {
+      package = pkgs.lixPackageSets.stable.lix;
+
       settings = {
         experimental-features = [
           "nix-command" # Enables some useful tools like the `nix edit '<nixpkgs>' <some-package-name>`

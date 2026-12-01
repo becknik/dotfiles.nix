@@ -1,4 +1,4 @@
-{ userName, ... }:
+{ userName, pkgs, ... }:
 
 {
   system.stateVersion = 5;
@@ -7,6 +7,8 @@
   environment.variables."HOMEBREW_AUTO_UPDATE_SECS" = builtins.toString (16 * 60 * 60);
   system.primaryUser = userName;
   nix = {
+    package = pkgs.lixPackageSets.stable.lix;
+
     settings = {
       experimental-features = [
         "nix-command" # Enables some useful tools like the `nix edit '<nixpkgs>' <some-package-name>`
