@@ -115,46 +115,6 @@ in
         ];
       };
 
-    "posteo" =
-      (mkDefaultMailAccountSettings {
-        provider = "posteo";
-        mailAddress = "jannikb@posteo.de";
-      })
-      // {
-        aliases = [
-          "meinctutw@posteo.de"
-          "spaeo@posteo.de"
-        ];
-
-        smtp = {
-          host = "posteo.de";
-          port = 465;
-          # tls.enable = true; # default
-        };
-        imap = {
-          host = "posteo.de";
-          port = 993;
-        };
-
-        # TODO get gpg signing & gpg setup working & right
-        /*
-          gpg = {
-            key = "483342532448204D";
-            signByDefault = true;
-          };
-        */
-
-        signature = {
-          #command =
-          #delimiter =
-          #showSignature = "append";
-          #text = "";
-        };
-
-        #thunderbird.perIdentitySettings
-        #thunderbird.settings # account settings
-      };
-
     "gmx" =
       (mkDefaultMailAccountSettings {
         provider = "gmx";
