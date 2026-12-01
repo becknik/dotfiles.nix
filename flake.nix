@@ -10,15 +10,12 @@
 
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     lix = {
-      # https://git.lix.systems/lix-project/lix/tags
-      url = "https://git.lix.systems/lix-project/lix/archive/main.tar.gz";
-      # url = "https://git.lix.systems/lix-project/lix/archive/2.95.3.tar.gz";
-      flake = false;
+      # Keep this as a normal flake input so downstream overlays can read
+      # `.rev`, which the Lix module expects during evaluation.
+      url = "git+https://git.lix.systems/lix-project/lix.git?ref=main";
     };
     lix-module = {
-      # https://git.lix.systems/lix-project/nixos-module/commits/branch/main
-      url = "https://git.lix.systems/lix-project/nixos-module/archive/main.tar.gz";
-      # url = "https://git.lix.systems/lix-project/nixos-module/archive/1688100bba140492658d597f6b307c327f35c780.tar.gz";
+      url = "git+https://git.lix.systems/lix-project/nixos-module.git?ref=main";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.lix.follows = "lix";
     };
@@ -99,25 +96,55 @@
     let
       patcher = unpatchedInputs.flake-input-patcher.lib.x86_64-linux;
 
-      # Make flake=false inputs look like regular flake inputs for the patcher.
+      # Make flake=false inputs look like regular flake inputs for the patcher,
+      # while preserving the root self input and avoiding self-referential
+      # sourceInfo values.
       normalizeInput =
-        input:
-        if builtins.isAttrs input then
-          if input ? sourceInfo then
-            input
+        name: input:
+        if name == "self" then
+          input
+        else if builtins.isAttrs input then
+          let
+            normalizedNestedInputs = builtins.mapAttrs (
+              nestedName: nestedInput: normalizeInput nestedName nestedInput
+            ) (input.inputs or { });
+
+            inputWithMeta =
+              if input ? sourceInfo then
+                input
+              else
+                let
+                  outPath = input.outPath or (toString input);
+                in
+                input
+                // {
+                  inherit outPath;
+                  rev = input.rev or "unknown";
+                  sourceInfo = {
+                    inherit outPath;
+                  };
+                };
+          in
+          if normalizedNestedInputs == { } then
+            inputWithMeta
           else
-            input
+            inputWithMeta
             // {
-              sourceInfo = input;
-              outPath = input.outPath or input;
+              inputs = normalizedNestedInputs;
             }
         else
+          let
+            outPath = toString input;
+          in
           {
-            sourceInfo = input;
-            outPath = input;
+            inherit outPath;
+            rev = "unknown";
+            sourceInfo = {
+              inherit outPath;
+            };
           };
 
-      normalizedInputs = builtins.mapAttrs (_: value: normalizeInput value) unpatchedInputs;
+      normalizedInputs = builtins.mapAttrs normalizeInput unpatchedInputs;
 
       inputs = patcher.patch {
         unpatchedInputs = normalizedInputs;
@@ -186,7 +213,6 @@
             "steam-run"
 
             "jetbrains-toolbox"
-            "idea"
             "code"
             "vscode"
             "copilot-language-server"
@@ -442,6 +468,11 @@
               (
                 { pkgs, config, ... }:
                 {
+                  # Explicitly set the root for pure flake evaluation. This is
+                  # required by devenv when the shell is evaluated by direnv/nh in
+                  # pure mode.
+                  devenv.root = toString ./.;
+
                   # https://devenv.sh/guides/using-with-flakes/
                   # https://devenv.sh/reference/options/
                   # https://github.com/expipiplus1/update-nix-fetchgit
