@@ -155,10 +155,6 @@
             ./patches/nixvim/plugins-otter-on-attach.patch
           ];
 
-          llm-agents.patches = [
-            ./patches/llm-agents/t3cod-desktop-0.1.13.patch
-          ];
-
           nixpkgs.patches = [
           ];
         };
