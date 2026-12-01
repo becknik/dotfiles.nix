@@ -1,5 +1,6 @@
 {
   pkgs,
+  inputs,
   ...
 }:
 
@@ -77,6 +78,7 @@
 
       nix-update
       nixpkgs-review
+      inputs.npr.packages.${pkgs.stdenv.hostPlatform.system}.default
 
       ### Secrets Management (1)
       sops

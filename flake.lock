@@ -699,6 +699,26 @@
         "type": "github"
       }
     },
+    "npr": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1779704228,
+        "narHash": "sha256-pQfXrs+X7/u1KMaO965hItZkt8KlmjE4f4N6BWk/zOc=",
+        "ref": "refs/heads/main",
+        "rev": "76a6ac43c0c5353814f9cf30019499248ddac3b5",
+        "revCount": 16,
+        "type": "git",
+        "url": "https://copeberg.org/faukah/npr"
+      },
+      "original": {
+        "type": "git",
+        "url": "https://copeberg.org/faukah/npr"
+      }
+    },
     "ohmyzsh": {
       "flake": false,
       "locked": {
@@ -748,6 +768,7 @@
         "nixpkgs-darwin": "nixpkgs-darwin",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nixvim": "nixvim",
+        "npr": "npr",
         "ohmyzsh": "ohmyzsh",
         "sops-nix": "sops-nix",
         "systems": "systems_4",

@@ -67,6 +67,10 @@
       url = "github:ohmyzsh/ohmyzsh";
       flake = false;
     };
+    npr = {
+      url = "git+https://copeberg.org/faukah/npr";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   nixConfig = {
@@ -270,7 +274,7 @@
           };
         };
     in
-    rec {
+    {
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixpkgs-fmt);
 
       # using standalone variant of nixvim to enable "bleeding edge" features & plugins, hence nixos stable stateVersion
