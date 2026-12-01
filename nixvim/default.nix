@@ -79,7 +79,6 @@
           "oil.nvim"
           "mini.nvim"
           "async.nvim"
-          "copilot.lua"
           "lualine.nvim"
         ];
       };

@@ -6,6 +6,7 @@
     ./typst.nix
     ./css-modules.nix
     ./arduino.nix
+    ./vimtex.nix
   ];
 
   extraConfigLuaPost = ''

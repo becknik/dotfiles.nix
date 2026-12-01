@@ -16,7 +16,6 @@
     ./motion-and-pairs
     ./mini
 
-    ./ai
     ./dap.nix
 
     ./which-key.nix

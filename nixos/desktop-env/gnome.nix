@@ -69,6 +69,7 @@ let
     gwenview
     # okular
     ark # archive manager
+    okular
   ];
 in
 {

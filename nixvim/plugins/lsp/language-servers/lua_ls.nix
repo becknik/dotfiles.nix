@@ -18,7 +18,6 @@
             "${pkgs.vimPlugins.luasnip}",
             "${pkgs.vimPlugins.nvim-treesitter}",
             "${pkgs.vimPlugins.gitsigns-nvim}",
-            "${pkgs.vimPlugins.copilot-lua}",
             "${pkgs.vimPlugins.telescope-nvim}",
             "${pkgs.vimPlugins.blink-cmp}",
             "${pkgs.vimPlugins.which-key-nvim}",

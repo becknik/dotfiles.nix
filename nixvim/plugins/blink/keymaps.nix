@@ -38,9 +38,6 @@
               if cmp.is_visible() then
                 cmp.hide()
               end
-              if require'copilot.suggestion'.is_visible() then
-                require'copilot.suggestion'.dismiss()
-              end
               return false
             end
           '';
@@ -58,10 +55,6 @@
               end
               if require'luasnip'.choice_active() then
                 require'luasnip'.unlink_current()
-                return true
-              end
-              if require'copilot.suggestion'.is_visible() then
-                require'copilot.suggestion'.dismiss()
                 return true
               end
               -- switch to normal mode
@@ -120,11 +113,6 @@
               local current_item = cmp.get_selected_item()
               if current_item and current_item.kind == vim.lsp.protocol.CompletionItemKind.Snippet then
                 cmp.accept()
-                return true
-              end
-
-              if require'copilot.suggestion'.is_visible() then
-                require'copilot.suggestion'.accept()
                 return true
               end
 
