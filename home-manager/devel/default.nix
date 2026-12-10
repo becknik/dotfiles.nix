@@ -40,6 +40,7 @@
     jetbrainsTools
     ++ [
       (mkWhenNotDarwin unstable.vscode-fhs)
+      github-copilot-cli
 
       devenv
       meld

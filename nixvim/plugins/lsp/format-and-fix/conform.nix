@@ -314,10 +314,10 @@
 
           # frontend
 
-          stylelint.types = "css";
-          stylelint.priority = -1;
-          stylelint.command = lib.getExe pkgs.stylelint;
-          stylelint.require_cwd = true;
+          # stylelint.types = "css";
+          # stylelint.priority = -1;
+          # stylelint.command = lib.getExe pkgs.stylelint;
+          # stylelint.require_cwd = true;
           css_beautify.types = "css";
           css_beautify.priority = -2;
           css_beautify.command = "${pkgs.js-beautify}/bin/css-beautify";

@@ -34,6 +34,63 @@
 
     dockerls.enable = true;
     docker_compose_language_service.enable = true;
+    gh_actions_ls.enable = true;
+    gh_actions_ls.package = lib.mkForce (
+      pkgs.buildNpmPackage rec {
+        name = "gh-actions-language-server";
+        packageName = "gh-actions-language-server";
+        version = "0.3.58";
+        src = (
+          pkgs.fetchFromGitHub {
+            owner = "actions";
+            repo = "languageservices";
+            rev = "release-v${version}";
+            hash = "sha256-jvCxEtGIi1DJLXwKGnTbvegEDsyuTN5Box0rWsSPgM8=";
+          }
+        );
+        npmWorkspace = "languageserver";
+        # Upstream's committed package-lock.json is missing "resolved"/"integrity"
+        # fields for ~350 transitive devDependencies (a known npm lockfile-v3 quirk),
+        # which makes nixpkgs' npm deps prefetcher skip them, causing a network
+        # request (and ENOTCACHED failure) during the sandboxed build for packages
+        # like yocto-queue. Swap in a lockfile with those fields filled in.
+        postPatch = ''
+          cp ${./gh-actions-language-server-package-lock.json} package-lock.json
+        '';
+        npmDepsFetcherVersion = 2;
+        npmDepsHash = "sha256-71MieG4AYGRVVYVH6ulXR76NN6vUvnzTDdPFD0eIrAw=";
+
+        # `languageserver` depends on its sibling workspaces (expressions,
+        # workflow-parser, languageservice) as plain npm dependencies, not TS
+        # project references, so `tsc --build` won't compile them on its own.
+        # Build them first so their dist/ output exists before building languageserver.
+        preBuild = ''
+          npm run build --workspace=expressions --workspace=workflow-parser --workspace=languageservice
+        '';
+
+        npmBuildScript = "build";
+
+        # npmInstallHook only packs+copies the `languageserver` workspace's files
+        # directly into packageOut, but its node_modules still contains symlinks
+        # to itself and its sibling workspaces above (npm workspaces hoist them as
+        # `node_modules/@actions/<pkg> -> ../../<pkg>`). Mirror those packages'
+        # build output into the expected sibling paths so the symlinks resolve
+        # instead of dangling (which fixupPhase's noBrokenSymlinks check rejects).
+        postInstall = ''
+          pkgRoot="$out/lib/node_modules/actions-languageservices"
+          for pkg in expressions workflow-parser languageservice languageserver; do
+            mkdir -p "$pkgRoot/$pkg"
+            cp -r "$pkg/package.json" "$pkg/dist" "$pkgRoot/$pkg/"
+          done
+          cp -r languageserver/bin "$pkgRoot/languageserver/"
+
+          # nvim-lspconfig's gh_actions_ls config hardcodes `gh-actions-language-server`
+          # as the command (matching the lttb/gh-actions-language-server wrapper package),
+          # but this package only ships a bin named `actions-languageserver`. Alias it.
+          ln -s actions-languageserver "$out/bin/gh-actions-language-server"
+        '';
+      }
+    );
 
     # Domain-specific Scripting Stuff
 

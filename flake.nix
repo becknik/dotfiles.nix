@@ -83,7 +83,7 @@
   outputs =
     unpatchedInputs:
     let
-      patcher = unpatchedInputs.flake-input-patcher.lib.x86_64-linux;
+      patcher = unpatchedInputs.flake-input-patcher.lib.x86_64-darwin;
 
       # Make flake=false inputs look like regular flake inputs for the patcher.
       normalizeInput =
@@ -171,6 +171,7 @@
             "idea"
             "code"
             "vscode"
+            "github-copilot-cli"
             "copilot-language-server"
             "blink-cmp-spell"
           ];

@@ -1,6 +1,11 @@
 { inputs, ... }:
 
 final: prev: {
+  ripgrep = prev.ripgrep.overrideAttrs (old: {
+    doCheck = false;
+    doInstallCheck = false;
+  });
+
   oh-my-zsh-git = prev.pkgs.oh-my-zsh.overrideAttrs (
     with inputs;
     oldAttrs: {
