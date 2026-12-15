@@ -45,6 +45,7 @@
         (
           with pkgs.javaPackages.compiler;
           [
+            temurin-bin.jdk-17
             temurin-bin.jdk-21
             temurin-bin.jdk-25
           ]

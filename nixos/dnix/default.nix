@@ -11,6 +11,7 @@
     ../../disko/ext4-unencrypted.nix
 
     ./hardware-configuration.nix
+    ./connectivity.nix
   ];
 
   system.autoUpgrade = {
