@@ -106,27 +106,102 @@ final: prev: {
 
   ## Linux Kernel
 
-  linux_xanmod_stable_patched_dnix = prev.pkgs.linuxPackagesFor (
-    prev.pkgs.linux_xanmod_stable.override (
-      old: with prev.lib; {
+  linux_xanmod_stable_patched_dnix = prev.linuxPackagesFor (
+    prev.linux_xanmod_stable.override (old: {
+      kernelPatches = (old.kernelPatches or [ ]) ++ [
+        {
+          name = "dnix-config";
+          patch = null;
+          structuredExtraConfig =
+            with prev.lib;
+            with prev.lib.kernel;
+            let
+              off = names: genAttrs names (_: mkForce unset);
+            in
+            {
+              # Sources:
+              # https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+              # https://cateee.net/
+              # TODO: https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=linux-clear
 
-        # TODO https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=linux-clear
-        kernelPatches = [ ];
+              MRAPTORLAKE = yes;
+              # This is purely to save memory - each supported CPU adds approximately sixteen kilobytes to the kernel image. (https://cateee.net/lkddb/web-lkddb/NR_CPUS.html)
+              NR_CPUS = mkForce (freeform "24");
+              NUMA = mkForce no;
 
-        # Maybe interesting: https://discourse.nixos.org/t/overriding-nativebuildinputs-on-buildlinux/24934
-        structuredExtraConfig = with kernel; {
-          # https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-          # https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/common-config.nix
-          DEBUG_KERNEL = mkDefault no;
-          NUMA = mkDefault no;
-          WINESYNC = no;
+              # Breaks bpftrace and sched_ext (scx) schedulers.
+              DEBUG_INFO_NONE = yes;
+              DEBUG_INFO_DWARF_TOOLCHAIN_DEFAULT = mkForce no;
 
-          MRAPTORLAKE = yes;
-        };
-        # Disable errors in console compilation log
-        ignoreConfigErrors = true;
-      }
-    )
+              # GPU drivers I don't need
+              DRM_AMDGPU = no;
+              DRM_RADEON = no;
+              DRM_NOUVEAU = no;
+              DRM_XE = no; # Raptor Lake iGPU uses i915
+
+              # Virtualization guest & specific hardware drivers
+              XEN = mkForce no;
+              HYPERV = mkForce no;
+              KVM_AMD = no;
+              INFINIBAND = mkForce no;
+              STAGING = mkForce no; # Enables number of kernel drivers that are not the "normal" Linux kernel quality
+              CHROME_PLATFORMS = mkForce no;
+            }
+            # Options common-config.nix sets that would fail once their parent is gone
+            # https://github.com/NixOS/nixpkgs/blob/master/pkgs/os-specific/linux/kernel/common-config.nix
+            // off [
+              "CHROMEOS_LAPTOP"
+              "CHROMEOS_PSTORE"
+              "CHROMEOS_TBMC"
+              "CROS_EC"
+              "CROS_EC_I2C"
+              "CROS_EC_ISHTP"
+              "CROS_EC_LPC"
+              "CROS_EC_SPI"
+              "CROS_KBD_LED_BACKLIGHT"
+              "DEBUG_INFO"
+              "DEBUG_INFO_BTF"
+              "DRM_AMDGPU_CIK"
+              "DRM_AMDGPU_SI"
+              "DRM_AMDGPU_USERPTR"
+              "DRM_AMD_ACP"
+              "DRM_AMD_DC_FP"
+              "DRM_AMD_DC_SI"
+              "DRM_AMD_ISP"
+              "DRM_AMD_SECURE_DISPLAY"
+              "DRM_HYPERV"
+              "DRM_NOUVEAU_GSP_DEFAULT"
+              "DRM_NOUVEAU_SVM"
+              "FB_HYPERV"
+              "HSA_AMD"
+              "HSA_AMD_P2P"
+              "HVC_XEN"
+              "HVC_XEN_FRONTEND"
+              "INFINIBAND_IPOIB"
+              "INFINIBAND_IPOIB_CM"
+              "KVM_AMD_SEV"
+              "MODULE_ALLOW_BTF_MISMATCH"
+              "NET_SCH_BPF"
+              "NUMA_BALANCING"
+              "PCI_XEN"
+              "SCHED_CLASS_EXT"
+              "STAGING_MEDIA"
+              "SWIOTLB_XEN"
+              "XEN_BACKEND"
+              "XEN_BALLOON"
+              "XEN_BALLOON_MEMORY_HOTPLUG"
+              "XEN_DOM0"
+              "XEN_EFI"
+              "XEN_HAVE_PVMMU"
+              "XEN_MCE_LOG"
+              "XEN_PVH"
+              "XEN_PVHVM"
+              "XEN_SAVE_RESTORE"
+              "XEN_SYS_HYPERVISOR"
+            ];
+        }
+      ];
+    })
   );
 
   # https://wiki.archlinux.org/title/ASUS_Zenbook_UM3402YA
